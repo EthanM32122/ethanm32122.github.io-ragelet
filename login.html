@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ragelet - Login</title>
+    <meta name="theme-color" content="#ff6b6b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+
+    <div id="falling-container" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <a href="index.html" class="btn btn-login">Home</a>
+    </header>
+
+    <main class="auth-page login-page">
+        <div class="auth-wrap">
+            <section class="card wrapper">
+                <form id="login-form" autocomplete="on" novalidate>
+                    <h1>Login</h1>
+                    <p class="lead">Good to see you again. Log in to keep playing.</p>
+                    <div class="input-box">
+                        <label for="login-username">Username</label>
+                        <div class="control">
+                            <input type="text" id="login-username" placeholder="Username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20">
+                            
+                        </div>
+                        <small class="hint" aria-live="polite"></small>
+                    </div>
+                    <div class="input-box">
+                        <label for="login-password">Password</label>
+                        <div class="control  has-eye">
+                            <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" maxlength="128">
+                            <button type="button" class="eye" data-toggle="login-password" aria-label="Show password">Show</button>
+                        </div>
+                        <small class="hint" aria-live="polite"></small>
+                    </div>
+                    <p class="form-msg" id="msg" role="alert"></p>
+                    <button type="submit" class="btn btn-submit">Login</button>
+                    <div class="remember-forgot">
+                        <label><input type="checkbox" id="remember" name="remember"> Remember me</label>
+                        <a href="register.html">Need an account?</a>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="mascot-area" aria-hidden="true">
+                <div class="speech-bubble" id="mascot-text">Hey Welcome Back!</div>
+                <svg class="apple-mascot" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="92" y="22" width="12" height="32" rx="3" fill="#6b3e18"/>
+                    <rect x="92" y="22" width="12" height="14" rx="2" fill="#522e10"/>
+                    <path d="M104 26 L122 10 L144 10 L156 24 L144 38 L120 38 Z" fill="#23a835" stroke="#187a25" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M106 25 L146 24" stroke="#187a25" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="100" cy="128" r="82" fill="#d91616"/>
+                    <path d="M100 46 A82 82 0 0 1 100 210 A72 82 0 0 0 100 46 Z" fill="#b81111"/>
+                    <path d="M40 88 Q62 56 105 56" fill="none" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="64" cy="96" rx="22" ry="18" transform="rotate(-35 64 96)" fill="#ff8585" opacity="0.75"/>
+                    <circle cx="52" cy="150" r="10" fill="#ff8585" opacity="0.55"/>
+                    <circle cx="148" cy="150" r="10" fill="#ff8585" opacity="0.55"/>
+                    <g class="eyes">
+                        <ellipse cx="76" cy="122" rx="13" ry="16" fill="#fff"/><circle cx="79" cy="125" r="7" fill="#1a1a1a"/><circle cx="81" cy="122" r="2.4" fill="#fff"/>
+                        <ellipse cx="124" cy="122" rx="13" ry="16" fill="#fff"/><circle cx="127" cy="125" r="7" fill="#1a1a1a"/><circle cx="129" cy="122" r="2.4" fill="#fff"/>
+                    </g>
+                    <path d="M80 154 Q100 176 120 154" fill="none" stroke="#6e0a0a" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="foot">Fan-made project. Ragelet is not affiliated with Blooket.</footer>
+
+    <script src="script.js"></script>
+    <script src="account.js"></script>
+</body>
+</html>

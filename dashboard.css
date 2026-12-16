@@ -1,0 +1,106 @@
+/* Ragelet dashboard. Loads after style.css */
+.dash-body{font:700 22px Nunito,system-ui,sans-serif}
+.side{position:fixed;inset:0 auto 0 0;width:158px;background:#2c2c2c;z-index:5;padding:14px 10px;overflow-y:auto;box-shadow:4px 0 0 rgba(0,0,0,.25)}
+.slogo{display:flex;align-items:center;gap:8px;text-decoration:none;margin:2px 4px 16px}
+.slogo span{font:400 26px/1 "Titan One",system-ui,sans-serif;color:#fff}
+.side nav a{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;color:#fff;text-decoration:none;font-size:16px}
+.side nav a span{width:20px;text-align:center}
+.side nav a:hover,.side nav a.on{background:#444}
+.dash{position:relative;z-index:1;margin-left:158px;padding:80px 26px 130px;max-width:1100px}
+.top{position:fixed;top:12px;right:14px;z-index:6;display:flex;gap:10px;align-items:flex-start}
+.ib,.ub{font:inherit;font-size:17px;color:#fff;background:#2c2c2c;border:0;border-radius:6px;padding:8px 12px;box-shadow:0 4px 0 rgba(0,0,0,.4);cursor:pointer;display:flex;align-items:center;gap:8px}
+.um{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:160px;background:#2c2c2c;border-radius:8px;padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.menu[hidden]{display:none}
+.menu a{display:block;padding:8px 10px;border-radius:6px;color:#fff;text-decoration:none;font-size:16px}
+.menu a:hover{background:#444}
+.prof{display:flex;gap:16px;align-items:flex-start}
+.pc{min-width:0;flex:1}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.namebox{background:#2c2c2c;border-radius:8px;padding:6px 26px 8px;min-width:200px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.namebox b{display:block;font:400 26px/1.15 "Titan One",system-ui,sans-serif;word-break:break-all}
+.namebox small{font-size:13px;opacity:.8}
+.badges{display:flex;gap:8px}
+.badge{width:34px;height:34px;border-radius:50%;border:3px dashed rgba(255,255,255,.75);background:rgba(0,0,0,.35)}
+.lv{display:flex;align-items:center;margin-top:14px;max-width:420px}
+.star{position:relative;z-index:1;width:44px;height:44px;flex:none;background:#4aa3ff;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);display:grid;place-items:center;font:400 15px "Titan One",sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.4);padding-top:4px}
+.xp{flex:1;height:14px;margin-left:-16px;background:#2c2c2c;border-radius:0 8px 8px 0;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.xp i{display:block;height:100%;width:0;background:#ffd23f}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pill{font:inherit;font-size:16px;color:#fff;border:0;border-radius:5px;padding:7px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pill:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.pill.o{background:#ee6a2b}.pill.g{background:#13b46a}.pill.cl{background:#1fc414}
+.pill:disabled{background:#6a6a6a;cursor:not-allowed}
+.sec{margin-top:46px}
+.tab{position:relative;z-index:1;display:inline-block;margin:0 0 -16px -8px;font:400 24px/1 "Titan One",system-ui,sans-serif;background:#2c2c2c;padding:8px 16px 10px;border-radius:8px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.dp{background:#2c2c2c;border-radius:8px;padding:34px 18px 20px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.tile{position:relative;background:#444;border-radius:8px;padding:10px 8px 8px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.tile small{display:block;font-size:15px}
+.tile b{font:400 28px/1.15 "Titan One",system-ui,sans-serif}
+.tile .ic{position:absolute;left:-12px;bottom:-12px;width:44px;height:44px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.i{width:20px;height:20px;flex:none;fill:currentColor}
+.ib .i{width:22px;height:22px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+.empty{text-align:center;padding:14px 8px;font-size:17px;opacity:.85}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#2c2c2c;border:2px solid #fff;padding:10px 20px;border-radius:10px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;font-size:18px}
+.toast.on{opacity:1}
+@media (max-width:760px){
+  .side{inset:0 0 auto 0;width:auto;height:56px;display:flex;align-items:center;gap:6px;overflow:auto hidden;padding:8px}
+  .side nav{display:flex;gap:2px}.slogo{margin:0 8px 0 0}
+  .dash{margin-left:0;padding:140px 16px 130px}.top{top:64px}
+  .cols{grid-template-columns:1fr}.prof{flex-direction:column}
+}
+
+.dash{flex:1}
+.av,.mini{display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(#ff8f8f,#e04848);font-family:"Titan One",system-ui,sans-serif;paint-order:stroke fill;-webkit-text-stroke:var(--sw,6px) var(--ink)}
+.av{width:100px;height:100px;border-radius:20px;font-size:56px;line-height:1;box-shadow:0 6px 0 #9e2a2a,0 12px 0 rgba(0,0,0,.25)}
+.mini{--sw:3px;width:28px;height:28px;border-radius:7px;font-size:16px}
+
+/* ---------- market + blooks ---------- */
+.has-art{background:rgba(0,0,0,.25)!important;-webkit-text-stroke:0!important}
+.art{display:block;width:100%;height:100%}
+.art img,.art svg{display:block;width:100%;height:100%;object-fit:contain}
+.av .art,.mini .art{padding:6px}.mini .art{padding:2px}
+.shop{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.pack{width:270px;background:#444;border-radius:14px;padding:18px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.pack h2{font:400 28px/1.1 "Titan One",system-ui,sans-serif}
+.pack-art{font-size:100px;line-height:1.1;margin:4px 0 8px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+.price{margin:6px 0 12px;font-size:20px;color:#ffe45c}
+.pack .pill{margin:4px 4px 0;font-size:17px}
+.mytok{background:#444;border-radius:8px;padding:10px 22px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.mytok small{display:block;font-size:15px}.mytok b{font:400 28px/1.15 "Titan One",system-ui,sans-serif}
+.odds{display:grid;gap:8px;margin-top:20px;max-width:560px}
+.odds[hidden]{display:none}
+.orow{display:flex;align-items:center;gap:10px;background:#3a3a3a;border-radius:8px;padding:8px 12px;font-size:17px}
+.orow i{width:14px;height:14px;border-radius:50%;background:var(--rc);flex:none}
+.orow small{color:var(--rc);font-size:14px}
+.orow span:last-child{margin-left:auto}
+.sub{margin:0 0 16px;font-size:16px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.bk{position:relative;border:0;border-radius:12px;padding:14px 10px 12px;background:#444;color:#fff;font:inherit;text-align:center;cursor:pointer;
+  box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 0 0 3px var(--rc);transition:transform .12s}
+.bk:hover{transform:translateY(-3px)}
+.bk .frame{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 8px}
+.bk b{display:block;font:400 17px/1.15 "Titan One",system-ui,sans-serif}
+.bk small{font-size:13px;color:var(--rc)}
+.bk.locked{filter:grayscale(.7);opacity:.7}
+.bk .lock{width:54px;height:54px;color:#aeb4c0}
+.cnt{position:absolute;top:8px;right:8px;background:#2c2c2c;border-radius:20px;padding:1px 9px;font-size:14px}
+.overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72)}
+.overlay[hidden]{display:none}
+.modal{width:min(100%,380px);background:#2c2c2c;border-radius:18px;padding:24px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+.modal h2{font:400 30px/1.1 "Titan One",system-ui,sans-serif;margin:10px 0 4px}
+.modal p{font-size:17px;margin:4px 0}
+.modal .pill{display:block;width:100%;margin-top:12px;font-size:18px;padding:10px}
+.modal .pill:disabled{opacity:.6}
+.rtag{display:inline-block;padding:3px 16px;border-radius:20px;background:var(--rc);color:#1a1a1a;font-size:15px;font-weight:900}
+.big{width:170px;height:170px;margin:12px auto;border-radius:20px}
+.glow{box-shadow:0 0 0 4px var(--rc),0 0 40px 8px var(--rc)}
+.new{color:#ffe45c;font-weight:900}
+.shake{animation:packshake .5s ease-in-out infinite}
+@keyframes packshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.05)}75%{transform:rotate(9deg) scale(1.05)}}
+.reveal{animation:revealIn .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes revealIn{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.rage{animation:revealIn .7s cubic-bezier(.2,1.5,.4,1),rage 1s ease-in-out .7s infinite alternate}
+@keyframes rage{to{box-shadow:0 0 0 6px var(--rc),0 0 70px 20px var(--rc);transform:scale(1.05)}}

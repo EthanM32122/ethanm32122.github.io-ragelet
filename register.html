@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ragelet - Register</title>
+    <meta name="theme-color" content="#ff6b6b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+
+    <div id="falling-container" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <a href="index.html" class="btn btn-login">Home</a>
+    </header>
+
+    <main class="auth-page register-page">
+        <div class="auth-wrap">
+            <section class="card wrapper">
+                <form id="register-form" autocomplete="on" novalidate>
+                    <h1>Register</h1>
+                    <p class="lead">Make an account in a few seconds. No email needed.</p>
+                    <div class="input-box">
+                        <label for="reg-username">Username</label>
+                        <div class="control">
+                            <input type="text" id="reg-username" placeholder="Letters, numbers, underscores" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20">
+                            
+                        </div>
+                        <small class="hint" aria-live="polite"></small>
+                    </div>
+                    <div class="input-box">
+                        <label for="reg-password">Password</label>
+                        <div class="control  has-eye">
+                            <input type="password" id="reg-password" placeholder="At least 8 characters" autocomplete="new-password" maxlength="128">
+                            <button type="button" class="eye" data-toggle="reg-password" aria-label="Show password">Show</button>
+                        </div>
+                        <small class="hint" aria-live="polite"></small>
+                        <div class="meter" id="meter" data-l="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                        <span class="meter-label" id="meter-label">Use at least 8 characters</span>
+                    </div>
+                    <div class="input-box">
+                        <label for="reg-confirm">Confirm password</label>
+                        <div class="control">
+                            <input type="password" id="reg-confirm" placeholder="Type it again" autocomplete="new-password" maxlength="128">
+                            
+                        </div>
+                        <small class="hint" aria-live="polite"></small>
+                    </div>
+                    <p class="form-msg" id="msg" role="alert"></p>
+                    <button type="submit" class="btn btn-submit">Register</button>
+                    <div class="remember-forgot">
+                        <span>Already have an account?</span>
+                        <a href="login.html">Login</a>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="mascot-area" aria-hidden="true">
+                <div class="speech-bubble">You're gonna have a lot of fun!</div>
+                <svg class="pencil-mascot" viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg">
+                    <defs><clipPath id="boxClip"><rect x="15" y="10" width="150" height="260" rx="26"/></clipPath></defs>
+                    <g clip-path="url(#boxClip)">
+                        <rect x="15" y="10" width="150" height="260" fill="#179c1e"/>
+                        <rect x="15" y="42" width="150" height="228" fill="#ffe619"/>
+                        <path d="M68 22 H112 A5 5 0 0 1 112 32 H98 A8 8 0 0 1 82 32 H68 A5 5 0 0 1 68 22 Z" fill="#ffffff"/>
+                        <g transform="translate(32, 12)"><polygon points="10,0 0,28 20,28" fill="#f5cfa0"/><polygon points="10,0 6,11 14,11" fill="#d90404"/><rect x="0" y="28" width="20" height="90" fill="#d90404"/></g>
+                        <g transform="translate(46, 30)"><polygon points="10,0 0,26 20,26" fill="#f5cfa0"/><polygon points="10,0 6,10 14,10" fill="#ff7300"/><rect x="0" y="26" width="20" height="90" fill="#ff7300"/></g>
+                        <g transform="translate(61, 48)"><polygon points="10,0 0,24 20,24" fill="#f5cfa0"/><polygon points="10,0 6,9 14,9" fill="#ffd500"/><rect x="0" y="24" width="20" height="80" fill="#ffd500"/></g>
+                        <g transform="translate(80, 16)"><polygon points="10,0 0,26 20,26" fill="#f5cfa0"/><polygon points="10,0 6,10 14,10" fill="#00e626"/><rect x="0" y="26" width="20" height="95" fill="#00e626"/></g>
+                        <g transform="translate(94, 14)"><polygon points="10,0 0,28 20,28" fill="#f5cfa0"/><polygon points="10,0 6,11 14,11" fill="#1eb8ff"/><rect x="0" y="28" width="20" height="95" fill="#1eb8ff"/></g>
+                        <g transform="translate(111, 28)"><polygon points="10,0 0,26 20,26" fill="#f5cfa0"/><polygon points="10,0 6,10 14,10" fill="#7c1cff"/><rect x="0" y="26" width="20" height="90" fill="#7c1cff"/></g>
+                        <g transform="translate(118, 45)"><polygon points="10,0 0,24 20,24" fill="#f5cfa0"/><polygon points="10,0 6,9 14,9" fill="#0044ff"/><rect x="0" y="24" width="20" height="85" fill="#0044ff"/></g>
+                        <g transform="translate(131, 22)"><polygon points="10,0 0,28 20,28" fill="#f5cfa0"/><polygon points="10,0 6,11 14,11" fill="#262626"/><rect x="0" y="28" width="20" height="95" fill="#262626"/></g>
+                        <path d="M15 95 Q90 128 165 95 L165 270 L15 270 Z" fill="#ffe619"/>
+                        <polygon points="15,175 90,270 15,270" fill="#179c1e"/>
+                        <polygon points="165,175 90,270 165,270" fill="#179c1e"/>
+                        <polygon points="15,155 90,250 90,270 15,175" fill="#2bc433"/>
+                        <polygon points="165,155 90,250 90,270 165,175" fill="#2bc433"/>
+                        <text x="90" y="148" text-anchor="middle" font-family="'Nunito', sans-serif" font-weight="900" font-size="27" fill="#ffffff" stroke="#78189c" stroke-width="6" paint-order="stroke fill">Colored</text>
+                        <text x="90" y="178" text-anchor="middle" font-family="'Nunito', sans-serif" font-weight="900" font-size="27" fill="#ffffff" stroke="#78189c" stroke-width="6" paint-order="stroke fill">Pencils</text>
+                        <circle cx="90" cy="212" r="21" fill="#78189c"/>
+                        <text x="90" y="220" text-anchor="middle" font-family="'Nunito', sans-serif" font-weight="900" font-size="22" fill="#ffffff">10</text>
+                    </g>
+                </svg>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="foot">Fan-made project. Ragelet is not affiliated with Blooket.</footer>
+
+    <script src="script.js"></script>
+    <script src="account.js"></script>
+</body>
+</html>

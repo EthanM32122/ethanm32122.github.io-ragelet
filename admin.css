@@ -1,0 +1,259 @@
+
+/* =====================================
+   RAGELET ADMIN CSS
+   Admin-only styling
+===================================== */
+
+:root {
+    --admin-bg: #101114;
+    --admin-panel: #191a20;
+    --admin-panel-light: #22232b;
+    --admin-border: #30313a;
+    --admin-red: #ed3434;
+    --admin-red-hover: #ff4949;
+    --admin-text: #f5f5f7;
+    --admin-muted: #999ba7;
+}
+
+/* Main admin background */
+body {
+    color: var(--admin-text);
+}
+
+/* Admin sections */
+.sec,
+.dp,
+.adm,
+.plist,
+.prow {
+    background: var(--admin-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: 13px;
+    color: var(--admin-text);
+}
+
+/* Section headings */
+.sec h1,
+.sec h2,
+.sec h3,
+.adm h1,
+.adm h2,
+.adm h3,
+.dp h1,
+.dp h2,
+.dp h3 {
+    color: #fff;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+    background: #121318 !important;
+    color: #f5f5f7 !important;
+    border: 1px solid #383943 !important;
+    border-radius: 9px !important;
+    padding: 11px 13px !important;
+    outline: none !important;
+    font-family: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+/* Input placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: #777985 !important;
+}
+
+/* Focus effect */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--admin-red) !important;
+    box-shadow: 0 0 0 3px rgba(237, 52, 52, .13) !important;
+}
+
+/* Dropdown options */
+select option {
+    background: #191a20;
+    color: #fff;
+}
+
+/* All admin buttons */
+button,
+.act,
+.pill {
+    font-family: inherit;
+    font-weight: 800;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+/* Default buttons */
+button,
+.act {
+    background: #292a32;
+    color: #fff;
+    border: 1px solid #3a3b45;
+    padding: 10px 15px;
+}
+
+/* Button hover */
+button:hover,
+.act:hover {
+    background: #373842;
+    border-color: #555661;
+    transform: translateY(-1px);
+}
+
+/* Red buttons */
+.pill.red,
+button.red,
+.act.red {
+    background: var(--admin-red) !important;
+    color: white !important;
+    border: 1px solid var(--admin-red) !important;
+}
+
+.pill.red:hover,
+button.red:hover,
+.act.red:hover {
+    background: var(--admin-red-hover) !important;
+}
+
+/* Orange buttons */
+.pill.o {
+    background: #b95b20 !important;
+    color: white !important;
+    border: 1px solid #d46a27 !important;
+}
+
+/* Green buttons */
+.pill.g {
+    background: #187b4b !important;
+    color: white !important;
+    border: 1px solid #269d63 !important;
+}
+
+/* Dark buttons */
+.pill.cl {
+    background: #292a32 !important;
+    color: #eee !important;
+    border: 1px solid #41424d !important;
+}
+
+/* Player rows */
+.prow {
+    padding: 13px;
+    margin-bottom: 9px;
+    transition: .2s ease;
+}
+
+.prow:hover {
+    background: #24252d;
+    border-color: #484954;
+}
+
+/* Player names */
+.prow strong,
+.prow b {
+    color: #fff;
+}
+
+/* Small labels */
+.sub,
+.empty {
+    color: var(--admin-muted);
+}
+
+/* Pills and status labels */
+.pv {
+    background: #292a32;
+    color: #eee;
+    border: 1px solid #41424d;
+    border-radius: 20px;
+}
+
+/* Search bar */
+#q {
+    background: #15161c !important;
+    border: 1px solid #393a45 !important;
+}
+
+/* Toast notifications */
+.toast {
+    background: #22232b;
+    color: white;
+    border: 1px solid #41424d;
+    border-radius: 10px;
+}
+
+/* File upload controls */
+input[type="file"] {
+    background: #191a20 !important;
+    color: #ddd !important;
+    padding: 9px !important;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--admin-red);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--admin-red-hover);
+}
+
+/* Checkboxes */
+input[type="checkbox"] {
+    accent-color: var(--admin-red);
+}
+
+/* Scrollbars */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #484954 #15161c;
+}
+
+*::-webkit-scrollbar {
+    width: 7px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #15161c;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #484954;
+    border-radius: 10px;
+}
+
+/* Disabled controls */
+button:disabled,
+input:disabled,
+select:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    button,
+    .act {
+        max-width: 100%;
+    }
+}
