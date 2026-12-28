@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ragelet — UI Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="polish.css">
+<style>
+.preview-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(54,200,120,.25);border-radius:999px;background:rgba(54,200,120,.1);color:#72e3a4;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.preview-tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#36c878;box-shadow:0 0 12px #36c878}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 22px}
+.welcome h1{display:block;text-align:left;font:400 clamp(28px,4vw,40px)/1.1 "Titan One";color:#fff;margin:8px 0}
+.welcome p{color:#a5a6b2;font-size:14px}
+.preview-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.preview-nav button{padding:9px 13px;border-radius:10px;border:1px solid #383a45;background:#22232c;color:#d4d4dc;font:900 12px Nunito;cursor:pointer}
+.preview-nav button.active{background:#ed454c;border-color:#ed454c;color:white}
+.panel{display:none}.panel.active{display:block}
+.stat-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:17px}
+.profile-card,.feature-card,.mini-card{padding:18px;background:linear-gradient(145deg,#292a34,#202129);border:1px solid rgba(255,255,255,.085);border-radius:16px}
+.profile-line{display:flex;align-items:center;gap:14px}
+.profile-avatar{width:66px;height:66px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8c91,#d83342);font:32px "Titan One";box-shadow:0 7px 0 #87242d}
+.profile-line h2{font:400 23px "Titan One";margin:0 0 3px}
+.profile-line p{color:#a5a6b2;font-size:12px}
+.level-row{display:flex;align-items:center;gap:12px;margin-top:20px}
+.level-pill{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#ffc857;color:#34230b;font:18px "Titan One"}
+.level-track{height:11px;flex:1;background:#14151a;border-radius:20px;overflow:hidden}
+.level-track span{display:block;width:72%;height:100%;background:linear-gradient(90deg,#ed454c,#ffad68);border-radius:20px}
+.feature-card h3,.mini-card h3{font:400 18px "Titan One";margin:0 0 10px}
+.feature-card p{font-size:13px;color:#a5a6b2}
+.token-big{font:400 32px "Titan One";color:#ffd66c}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat-grid .mini-card small{display:block;color:#a5a6b2;font-size:11px;font-weight:900}
+.stat-grid .mini-card strong{display:block;margin-top:5px;font:400 25px "Titan One"}
+.blook-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.blook-preview{min-height:150px;padding:13px;text-align:center;background:linear-gradient(145deg,#292a34,#202129);border:1px solid rgba(255,255,255,.09);border-radius:15px}
+.blook-preview .artbox{height:90px;display:grid;place-items:center;margin-bottom:7px}
+.blook-preview .artbox>*{max-width:100%;max-height:90px}
+.blook-preview strong{display:block;font-size:12px}
+.blook-preview small{font-size:10px;color:#b7b8c2}
+.market-layout{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:17px}
+.market-pack{text-align:center;padding:22px;background:linear-gradient(145deg,#30313b,#202129);border:1px solid rgba(255,255,255,.1);border-radius:18px}
+.market-pack img{width:180px;height:160px;object-fit:contain;display:block;margin:0 auto 10px}
+.market-pack h2{font:400 23px "Titan One"}
+.market-pack .cost{font:400 26px "Titan One";color:#ffd66c;margin:8px}
+.odds-preview{display:grid;gap:8px}
+.odds-line{display:flex;align-items:center;gap:10px;padding:11px 13px;background:#252630;border:1px solid rgba(255,255,255,.07);border-radius:10px;font-size:12px}
+.odds-line i{width:10px;height:10px;border-radius:50%;background:var(--rarity)}
+.odds-line span:last-child{margin-left:auto;color:#c7c8d0;font-weight:900}
+.chat-preview{display:grid;grid-template-columns:1fr 220px;gap:14px}
+.chat-window,.online-window{padding:15px;background:linear-gradient(145deg,#252630,#1b1c23);border:1px solid rgba(255,255,255,.08);border-radius:15px}
+.sample-message{display:flex;gap:10px;padding:11px;margin-bottom:8px;background:#2b2c36;border-radius:11px}
+.sample-message.mine{background:rgba(237,69,76,.13);border:1px solid rgba(237,69,76,.2)}
+.sample-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:#3c4e80;font:14px "Titan One"}
+.sample-message b{font-size:12px}.sample-message p{color:#d5d5dd;font-size:12px;margin-top:3px}
+.online-window h3{font:400 16px "Titan One";margin-bottom:12px}
+.online-person{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.online-person:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#36c878}
+.chat-input{display:flex;gap:8px;margin-top:12px}
+.chat-input input{flex:1;min-width:0}
+.admin-preview{display:grid;grid-template-columns:220px 1fr;gap:14px}
+.admin-list,.admin-actions{padding:15px;background:#202129;border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.admin-player{padding:10px;margin:5px 0;background:#2a2b34;border-radius:9px;font-size:12px}
+.admin-player.selected{border:1px solid rgba(237,69,76,.5);background:rgba(237,69,76,.12)}
+.admin-actions h2{font:400 22px "Titan One";margin-bottom:4px}
+.admin-actions p{color:#a5a6b2;font-size:12px;margin-bottom:15px}
+.admin-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-tool{padding:13px;background:#292a34;border:1px solid rgba(255,255,255,.08);border-radius:11px}
+.admin-tool b{display:block;font-size:12px;margin-bottom:8px}
+.admin-tool input,.admin-tool select{width:100%;margin-bottom:8px}
+.admin-tool button{padding:7px 11px;border:0;border-radius:8px;background:#ed454c;color:#fff;font:900 11px Nunito}
+@media(max-width:850px){.stat-hero,.market-layout,.chat-preview,.admin-preview{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.blook-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.welcome{align-items:flex-start;flex-direction:column}.preview-nav{padding-top:8px}.preview-nav button{flex:1}.admin-tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="dash-body">
+<aside class="side">
+ <a class="slogo" href="#"><span>Ragelet</span></a>
+ <nav>
+  <a class="on" href="#" data-tab="stats"><svg class="i"><use href="#i-stats"/></svg>Stats</a>
+  <a href="#" data-tab="market"><svg class="i"><use href="#i-mkt"/></svg>Market</a>
+  <a href="#" data-tab="blooks"><svg class="i"><use href="#i-jelly"/></svg>Blooks</a>
+  <a href="#" data-tab="chat"><svg class="i"><use href="#i-chat"/></svg>Chat</a>
+  <a href="#" data-tab="admin"><svg class="i"><use href="#i-gear"/></svg>Admin</a>
+ </nav>
+</aside>
+<div class="top"><button class="ib">Inbox</button><button class="ub"><span class="mini">P</span> PreviewPlayer ▾</button></div>
+<main class="dash">
+ <header class="welcome"><div><span class="preview-tag">UI preview · sample data</span><h1>Welcome back, Player!</h1><p>Your collection is growing. What are we opening today?</p></div><div class="mytok"><small>Your tokens</small><b class="token-big">2,450</b></div></header>
+ <div class="preview-nav">
+  <button class="active" data-tab="stats">Dashboard</button><button data-tab="market">Market</button><button data-tab="blooks">Blooks</button><button data-tab="chat">Chat</button><button data-tab="admin">Admin panel</button>
+ </div>
+ <section class="panel active" id="stats">
+  <section class="stat-hero">
+   <div class="profile-card"><div class="profile-line"><div class="profile-avatar">P</div><div><h2>PreviewPlayer</h2><p>Level 18 · Member · Joined recently</p></div></div><div class="level-row"><span class="level-pill">18</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:11px;color:#a5a6b2;margin-bottom:6px"><b>LEVEL PROGRESS</b><b>72%</b></div><div class="level-track"><span></span></div></div></div></div>
+   <div class="feature-card"><h3>Collection progress</h3><div class="token-big">24 / 80</div><p>Blooks unlocked so far. Keep opening packs to complete your collection.</p><div style="height:9px;background:#14151a;border-radius:20px;margin-top:14px;overflow:hidden"><div style="width:30%;height:100%;background:#36c878;border-radius:20px"></div></div></div>
+  </section>
+  <div class="stat-grid">
+   <div class="mini-card"><small>TOTAL TOKENS</small><strong>2,450</strong></div><div class="mini-card"><small>PACKS OPENED</small><strong>36</strong></div><div class="mini-card"><small>BLOOKS OWNED</small><strong>24</strong></div><div class="mini-card"><small>BEST RARITY</small><strong style="color:#ffc857">Mythical</strong></div>
+  </div>
+  <section class="sec"><span class="tab">Recently unlocked</span><div class="dp"><div class="blook-row" id="recent-blooks"></div></div></section>
+ </section>
+ <section class="panel" id="market">
+  <section class="sec" style="margin-top:0"><span class="tab">Market</span><div class="dp"><div class="market-layout"><article class="market-pack"><img id="pack-art" alt="Pack art"><h2>Penguin Pack</h2><div class="cost">150 tokens</div><button class="pill cl">Open pack</button><p class="sub" style="margin-top:12px">Preview only — purchases are disabled.</p></article><div><h3 style="font:400 19px 'Titan One';margin:4px 0 12px">Pack odds</h3><div class="odds-preview" id="odds-list"></div></div></div></div></section>
+ </section>
+ <section class="panel" id="blooks">
+  <section class="sec" style="margin-top:0"><span class="tab">Your Blooks</span><div class="dp"><p class="sub">24 unlocked · sample collection preview</p><div class="grid" id="all-blooks"></div></div></section>
+ </section>
+ <section class="panel" id="chat">
+  <section class="sec" style="margin-top:0"><span class="tab">Community chat</span><div class="dp"><div class="chat-preview"><div class="chat-window"><div class="sample-message"><div class="sample-avatar">J</div><div><b>JellyFan</b><p>Just pulled a legendary!</p></div></div><div class="sample-message mine"><div class="sample-avatar">P</div><div><b>PreviewPlayer</b><p>Nice pull 🔥</p></div></div><div class="sample-message"><div class="sample-avatar">M</div><div><b>Minty</b><p>Anyone opening packs right now?</p></div></div><div class="chat-input"><input placeholder="Message everyone..." disabled><button class="pill cl" disabled>Send</button></div></div><aside class="online-window"><h3>Online now · 12</h3><div class="online-person">JellyFan</div><div class="online-person">Minty</div><div class="online-person">Oceanlet</div><div class="online-person">PreviewPlayer</div></aside></div></div></section>
+ </section>
+ <section class="panel" id="admin">
+  <section class="sec" style="margin-top:0"><span class="tab">Admin control center</span><div class="dp"><div class="admin-preview"><aside class="admin-list"><h3 style="font:400 17px 'Titan One';margin-bottom:10px">Players</h3><div class="admin-player selected">PreviewPlayer · selected</div><div class="admin-player">JellyFan</div><div class="admin-player">Minty</div><div class="admin-player">Oceanlet</div></aside><div class="admin-actions"><h2>Manage player</h2><p>PreviewPlayer · Member · 2,450 tokens</p><div class="admin-tools"><div class="admin-tool"><b>Add or remove tokens</b><input value="500" disabled><button disabled>Add tokens</button></div><div class="admin-tool"><b>Ban / unban player</b><input value="Reason (optional)" disabled><button disabled>Ban player</button></div><div class="admin-tool"><b>Give Blooks</b><select disabled><option>Choose a Blook</option></select><button disabled>Give Blook</button></div><div class="admin-tool"><b>Change password</b><input value="New password" disabled><button disabled>Update password</button></div><div class="admin-tool"><b>Set profile picture</b><select disabled><option>Choose owned Blook</option></select><button disabled>Set PFP</button></div><div class="admin-tool"><b>Delete account</b><input value="Type username to confirm" disabled><button disabled>Delete account</button></div></div></div></div></div></section>
+ </section>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-stats" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="3" width="5" height="18" rx="1.5"/><rect x="16" y="8" width="5" height="13" rx="1.5"/></symbol>
+<symbol id="i-mkt" viewBox="0 0 24 24"><path d="M5 8h14l1.2 12.2a1 1 0 0 1-1 1.1H4.8a1 1 0 0 1-1-1.1z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-jelly" viewBox="0 0 24 24"><path d="M9 3h6a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V9a6 6 0 0 1 6-6z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V14H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+</defs></svg>
+<script src="core.js"></script>
+<script>
+const nav=[...document.querySelectorAll("[data-tab]")];
+function showTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));nav.forEach(n=>n.classList.toggle("active",n.dataset.tab===id));}
+nav.forEach(n=>n.addEventListener("click",e=>{e.preventDefault();showTab(n.dataset.tab);}));
+if(window.Ragelet){
+ const R=Ragelet;
+ const cards=(items,target)=>{const root=document.getElementById(target);items.forEach(b=>{const card=document.createElement("div");card.className="blook-preview";const art=document.createElement("div");art.className="artbox";art.appendChild(R.art(b));const name=document.createElement("strong");name.textContent=b.name;const rarity=document.createElement("small");rarity.textContent=R.RARITY[b.r]?.n||b.r;card.append(art,name,rarity);root.appendChild(card);});};
+ cards(R.ALL.slice(0,4),"recent-blooks");cards(R.ALL.slice(0,16),"all-blooks");
+ const pack=document.getElementById("pack-art");if(pack)pack.src=R.PACK_ART;
+ const odds=document.getElementById("odds-list");R.BLOOKS.slice(0,8).forEach(b=>{const row=document.createElement("div");row.className="odds-line";row.style.setProperty("--rarity",R.RARITY[b.r].c);row.innerHTML="<i></i><b></b><span></span>";row.querySelector("b").textContent=b.name;row.querySelector("span").textContent=b.p.toFixed(2)+"%";odds.appendChild(row);});
+}
+</script>
+</body>
+</html>
