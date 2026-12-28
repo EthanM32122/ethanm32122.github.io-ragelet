@@ -287,7 +287,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   border-radius:14px;
   box-shadow:0 7px 18px rgba(0,0,0,.12);
 }
-#panel .act h3 { margin:0 0 11px;color:#fff;font:900 14px Nunito,system-ui,sans-serif; }
+#panel .act:hover { transform:none;filter:none;background:linear-gradient(145deg,#272832,#202129);border-color:var(--rg-line); }\n#panel .act h3 { margin:0 0 11px;color:#fff;font:900 14px Nunito,system-ui,sans-serif; }
 #panel .r { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
 #panel .r input { flex:1;min-width:120px; }
 #panel .r select { flex:1;min-width:130px; }
